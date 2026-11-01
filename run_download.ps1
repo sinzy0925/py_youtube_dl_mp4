@@ -2,6 +2,16 @@
 $python = Join-Path $PSScriptRoot '.venv\scripts\python.exe'
 $script = Join-Path $PSScriptRoot 'download_channel.py'
 $cookies = Join-Path $PSScriptRoot 'cookies.txt'
+$launchChrome = Join-Path $PSScriptRoot 'scripts\launch_chrome_cdp.py'
+$exportCookies = Join-Path $PSScriptRoot 'scripts\export_cookies_cdp.py'
+
+Write-Host 'CDP Chrome を起動しています...'
+& $python $launchChrome
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Host 'Cookie を書き出しています...'
+& $python $exportCookies --out $cookies
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 function Get-DownloadCountFromOutput {
     param([object[]]$Output)
