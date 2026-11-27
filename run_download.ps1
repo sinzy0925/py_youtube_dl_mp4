@@ -1,4 +1,7 @@
-﻿# YouTube channel batch download
+﻿# ダウンロードする例
+# .venv\scripts\python.exe download_channel.py '@BackBoy333' --startend 6:10 --cookies cookies.txt
+
+# YouTube channel batch download
 $python = Join-Path $PSScriptRoot '.venv\scripts\python.exe'
 $script = Join-Path $PSScriptRoot 'download_channel.py'
 $cookies = Join-Path $PSScriptRoot 'cookies.txt'
@@ -45,6 +48,7 @@ function Invoke-ChannelDownload {
 }
 
 $phase0Total = 0
+$phase0Total += Invoke-ChannelDownload '@BackBoy333' '0:0' -ContinueOnError
 $phase0Total += Invoke-ChannelDownload '@boherteck2585' '0:0' -ContinueOnError
 $phase0Total += Invoke-ChannelDownload '@misterzafar' '0:0' -ContinueOnError
 $phase0Total += Invoke-ChannelDownload '@AnnuMusicCentre' '0:0' -ContinueOnError
@@ -57,12 +61,14 @@ if ($phase0Total -eq 0) {
     exit 0
 }
 
+$null = Invoke-ChannelDownload '@BackBoy333' '1:1'
 $null = Invoke-ChannelDownload '@boherteck2585' '1:1'
 $null = Invoke-ChannelDownload '@misterzafar' '1:1'
 $null = Invoke-ChannelDownload '@AnnuMusicCentre' '1:1'
 $null = Invoke-ChannelDownload '@UjanNews-Yt' '1:1'
 $null = Invoke-ChannelDownload '@faitatosp5823' '1:1'
 
+$null = Invoke-ChannelDownload '@BackBoy333' '2:2'
 $null = Invoke-ChannelDownload '@boherteck2585' '2:2'
 $null = Invoke-ChannelDownload '@misterzafar' '2:2'
 $null = Invoke-ChannelDownload '@AnnuMusicCentre' '2:2'

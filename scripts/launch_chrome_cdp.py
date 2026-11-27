@@ -1,5 +1,5 @@
 """
-py_jobutore-kaijoken の .chrome-cdp-profile（既定: Default）で
+C:\\Users\\sinzy\\.cdp_profiles（既定: Default）で
 Chrome を CDP モードで起動する。
 
 例:
@@ -10,7 +10,7 @@ Chrome を CDP モードで起動する。
 環境変数（任意）:
   CDP_ENDPOINT      既定 http://127.0.0.1:9222
   CDP_START_URL     起動時 URL（未指定時は請求書入力画面）
-  CDP_USER_DATA_DIR 既定 ../py_jobutore-kaijoken/.chrome-cdp-profile
+  CDP_USER_DATA_DIR 既定 C:\\Users\\sinzy\\.cdp_profiles
   CHROME_PATH       chrome.exe のパス
 """
 
@@ -27,11 +27,7 @@ from pathlib import Path
 
 DEFAULT_CDP = "http://127.0.0.1:9222"
 DEFAULT_START_URL = "https://youtu.be/-S9x0s9tTlA"
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_USER_DATA_DIR = (
-    PROJECT_ROOT / ".." / "py_jobutore-kaijoken" / ".chrome-cdp-profile"
-).resolve()
-
+DEFAULT_USER_DATA_DIR = Path.home() / ".cdp_profiles"
 
 def find_chrome_exe() -> Path:
     candidates = [
@@ -160,7 +156,7 @@ def launch_chrome_cdp(
     if not user_data.is_dir():
         raise SystemExit(
             f"user-data-dir が見つかりません: {user_data}\n"
-            "py_jobutore-kaijoken の .chrome-cdp-profile があるか確認してください。"
+            "CDP_USER_DATA_DIR または ~/.cdp_profiles を確認してください。"
         )
 
     profile_directory = resolve_cdp_profile_directory(user_data, profile_number)
@@ -204,7 +200,7 @@ def launch_chrome_cdp(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="kaijoken の .chrome-cdp-profile で Chrome を CDP 起動"
+        description="~/.cdp_profiles で Chrome を CDP 起動"
     )
     parser.add_argument(
         "--endpoint",
